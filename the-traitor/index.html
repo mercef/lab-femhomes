@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Traitor</title>
+<meta name="theme-color" content="#3d0b13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="The Traitor">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<meta name="claude:search" content="A 30-day personal fitness and wellbeing challenge styled as a candlelit great hall in a Scottish castle. Each morning the player picks a mission by the time they have (five, fifteen or thirty minutes), lights candles in the castle windows, earns shields, and loses candles to the Traitor when a day is missed. Velvet oxblood and gold-leaf look with a framed portrait, candelabra, a castle facade of windows and a row of thirty candles. Similar to a habit tracker or streak game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&family=Amiri:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--r1:#5c1420;--r3:#170509;--f1:#2e0c13;--f2:#1d070c;--t1:#3a0f18;--t2:#240910;--bg:#16050a;--velvet:#3d0b13;--velvet2:#2a070d;--card:#250a10;--gold:#d9ad55;--gold2:#f4dc9c;--gold3:#9b7230;--ink:#f3e8d6;--mute:#c4ac97;--red:#e05a62;--sage:#9fbca8;--gl:linear-gradient(180deg,#f8e6ae 0%,#ddb35a 50%,#a9792e 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3,.cg{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+.goldtext{background:var(--gl);-webkit-background-clip:text;background-clip:text;color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:740px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hall{position:relative;overflow:hidden;padding:30px 0 26px;text-align:center;background:radial-gradient(70% 55% at 50% 42%,rgba(255,190,110,.20),transparent 70%),radial-gradient(130% 100% at 50% 0%,var(--r1) 0%,var(--velvet) 45%,var(--r3) 100%);transition:background .8s}
+.damask{position:absolute;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none}
+.hall .wrap{position:relative}
+.kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,5.5vw,26px);color:var(--gold2);margin:0}
+.hall h1{font-size:clamp(46px,13vw,80px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 0;filter:drop-shadow(0 3px 14px rgba(0,0,0,.55))}
+.flour{display:block;width:min(300px,70%);height:22px;margin:6px auto 18px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px;max-width:560px;margin:0 auto}
+.cand{width:100%;max-width:118px;justify-self:center}
+.cand.r{transform:scaleX(-1)}
+.portrait{position:relative;width:clamp(170px,46vw,240px);aspect-ratio:4/5;border-radius:50%;padding:9px;background:conic-gradient(from 200deg,#a9792e,#f8e6ae,#c4913f,#fbe9b5,#9b7230,#e8c374,#a9792e);box-shadow:0 0 0 2px #5a3a12,0 0 0 6px rgba(217,173,85,.25),0 18px 50px rgba(0,0,0,.6),0 0 80px rgba(255,190,110,.18)}
+.portrait .in{width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(80% 70% at 50% 35%,#4a1520,#1a060a);box-shadow:inset 0 0 0 2px #6b4a1c,inset 0 0 30px rgba(0,0,0,.7);display:grid;place-items:center}
+.portrait .in img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.18);transform-origin:52% 35%}
+.portrait .in svg.hood{width:100%;height:100%;display:block}
+.ribbon{display:inline-block;margin-top:18px;padding:7px 26px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;color:#2b0a10;background:var(--gl);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);min-width:200px}
+.fl{transform-origin:50% 100%;animation:fl 2.6s ease-in-out infinite}
+.fl:nth-of-type(2){animation-delay:-.9s}.fl:nth-of-type(3){animation-delay:-1.7s}
+@keyframes fl{0%,100%{transform:scale(1,1)}30%{transform:scale(.92,1.08)}60%{transform:scale(1.05,.94)}}
+.glow{animation:gl 3s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:.85}50%{opacity:.55}}
+</style>
+<header class="hall">
+  <svg class="damask" aria-hidden="true"><defs><pattern id="dm" width="80" height="110" patternUnits="userSpaceOnUse"><path d="M40 8c10 14 22 18 22 34S50 66 40 70C30 66 18 58 18 42S30 22 40 8zm0 18c-6 8-11 11-11 18s5 12 11 15c6-3 11-8 11-15s-5-10-11-18zM0 55c8 0 14 6 14 14S8 83 0 83M80 55c-8 0-14 6-14 14s6 14 14 14M40 78c4 6 4 12 0 22-4-10-4-16 0-22z" fill="none" stroke="#f4dc9c" stroke-width="1.4"/></pattern></defs><rect width="100%" height="100%" fill="url(#dm)"/></svg>
+  <div class="wrap">
+    <p class="kicker">Faithful to yourself?</p>
+    <h1 class="goldtext">The Traitor</h1>
+    <svg class="flour" viewBox="0 0 300 22" aria-hidden="true"><g fill="none" stroke="#d9ad55" stroke-width="1.3"><path d="M4 11h104M192 11h104"/><path d="M108 11c10-9 22-9 28 0-6 9-18 9-28 0zM192 11c-10-9-22-9-28 0 6 9 18 9 28 0z"/></g><path d="M150 3l8 8-8 8-8-8z" fill="#f4dc9c"/></svg>
+    <div class="stage">
+      <svg class="cand" viewBox="0 0 120 190" aria-hidden="true">
+        <defs><radialGradient id="cg"><stop offset="0" stop-color="#ffd98a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#9b7230"/><stop offset=".5" stop-color="#f4dc9c"/><stop offset="1" stop-color="#9b7230"/></linearGradient></defs>
+        <g class="glow"><circle cx="20" cy="36" r="22" fill="url(#cg)"/><circle cx="60" cy="18" r="24" fill="url(#cg)"/><circle cx="100" cy="36" r="22" fill="url(#cg)"/></g>
+        <path d="M20 92c0 20 18 26 40 26s40-6 40-26" fill="none" stroke="url(#gb)" stroke-width="5"/>
+        <rect x="57" y="76" width="6" height="96" fill="url(#gb)"/><path d="M38 186h44l-8-14H46z" fill="url(#gb)"/><ellipse cx="60" cy="122" rx="9" ry="5" fill="url(#gb)"/>
+        <g fill="url(#gb)"><rect x="11" y="86" width="18" height="6" rx="2"/><rect x="51" y="70" width="18" height="6" rx="2"/><rect x="91" y="86" width="18" height="6" rx="2"/></g>
+        <g fill="#f1e4cc"><rect x="15" y="50" width="10" height="36" rx="2"/><rect x="55" y="32" width="10" height="38" rx="2"/><rect x="95" y="50" width="10" height="36" rx="2"/></g>
+        <g fill="#ffcf6e"><path class="fl" d="M20 30c4 6 5 10 5 13a5 5 0 0 1-10 0c0-3 1-7 5-13z"/><path class="fl" d="M60 12c4 6 5 10 5 13a5 5 0 0 1-10 0c0-3 1-7 5-13z"/><path class="fl" d="M100 30c4 6 5 10 5 13a5 5 0 0 1-10 0c0-3 1-7 5-13z"/></g>
+      </svg>
+      <div class="portrait"><div class="in" id="portrait"><svg class="hood" viewBox="0 0 200 250" role="img" aria-label="A hooded figure in a black cloak">
+<defs>
+<radialGradient id="hbg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#5a1822"/><stop offset=".55" stop-color="#2a0a10"/><stop offset="1" stop-color="#12040a"/></radialGradient>
+<linearGradient id="hcl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c0c10"/><stop offset=".22" stop-color="#0a0507"/><stop offset=".78" stop-color="#0a0507"/><stop offset="1" stop-color="#1c0c10"/></linearGradient>
+<radialGradient id="hface" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#000"/><stop offset=".8" stop-color="#030102"/><stop offset="1" stop-color="#1a0a0d"/></radialGradient>
+<linearGradient id="hrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3b45c" stop-opacity=".75"/><stop offset="1" stop-color="#8a3a22" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="200" height="250" fill="url(#hbg)"/>
+<path d="M100 26C68 26 50 52 48 84c-2 26 5 46 13 60-20 10-40 36-46 106h170c-6-70-26-96-46-106 8-14 15-34 13-60-2-32-20-58-52-58z" fill="url(#hcl)"/>
+<path d="M100 26C68 26 50 52 48 84c-2 26 5 46 13 60" fill="none" stroke="url(#hrim)" stroke-width="2.2"/>
+<path d="M100 26c32 0 50 26 52 58 2 26-5 46-13 60" fill="none" stroke="url(#hrim)" stroke-width="1.6" opacity=".7"/>
+<path d="M100 58c-19 0-31 19-31 42 0 24 13 43 31 50 18-7 31-26 31-50 0-23-12-42-31-42z" fill="url(#hface)"/>
+<path d="M100 58c-19 0-31 19-31 42 0 24 13 43 31 50" fill="none" stroke="#3a1a1c" stroke-width="2"/>
+<g fill="none" stroke="#2c1418" stroke-width="2" stroke-linecap="round" opacity=".9">
+<path d="M100 30c-6 10-8 20-6 28"/><path d="M64 60c-6 16-7 34-2 52"/><path d="M136 60c6 16 7 34 2 52"/>
+<path d="M62 150c-10 30-14 60-14 100"/><path d="M138 150c10 30 14 60 14 100"/><path d="M84 160c-4 30-4 60-2 90"/><path d="M116 160c4 30 4 60 2 90"/><path d="M100 166v84"/>
+</g>
+<g fill="#e3b45c"><ellipse cx="88" cy="102" rx="3.4" ry="1.4" opacity=".55"/><ellipse cx="112" cy="102" rx="3.4" ry="1.4" opacity=".55"/></g>
+<circle cx="100" cy="160" r="8" fill="#d9ad55" stroke="#6b4a1c" stroke-width="1.5"/><circle cx="100" cy="160" r="3.6" fill="#8a1520"/>
+<path d="M92 160c-8 3-16 2-24-2M108 160c8 3 16 2 24-2" fill="none" stroke="#9b7230" stroke-width="1.4"/>
+</svg></div></div>
+      <svg class="cand r" viewBox="0 0 120 190" aria-hidden="true">
+        <g class="glow"><circle cx="20" cy="36" r="22" fill="url(#cg)"/><circle cx="60" cy="18" r="24" fill="url(#cg)"/><circle cx="100" cy="36" r="22" fill="url(#cg)"/></g>
+        <path d="M20 92c0 20 18 26 40 26s40-6 40-26" fill="none" stroke="url(#gb)" stroke-width="5"/>
+        <rect x="57" y="76" width="6" height="96" fill="url(#gb)"/><path d="M38 186h44l-8-14H46z" fill="url(#gb)"/><ellipse cx="60" cy="122" rx="9" ry="5" fill="url(#gb)"/>
+        <g fill="url(#gb)"><rect x="11" y="86" width="18" height="6" rx="2"/><rect x="51" y="70" width="18" height="6" rx="2"/><rect x="91" y="86" width="18" height="6" rx="2"/></g>
+        <g fill="#f1e4cc"><rect x="15" y="50" width="10" height="36" rx="2"/><rect x="55" y="32" width="10" height="38" rx="2"/><rect x="95" y="50" width="10" height="36" rx="2"/></g>
+        <g fill="#ffcf6e"><path class="fl" d="M20 30c4 6 5 10 5 13a5 5 0 0 1-10 0c0-3 1-7 5-13z"/><path class="fl" d="M60 12c4 6 5 10 5 13a5 5 0 0 1-10 0c0-3 1-7 5-13z"/><path class="fl" d="M100 30c4 6 5 10 5 13a5 5 0 0 1-10 0c0-3 1-7 5-13z"/></g>
+      </svg>
+    </div>
+    <div class="ribbon" id="dayline">Thirty nights in the castle</div>
+  </div>
+</header>
+
+<style>
+main{padding:28px 0 34px;background:linear-gradient(180deg,var(--f2),var(--bg) 220px)}
+.frame{position:relative;background:linear-gradient(170deg,var(--f1),var(--f2));border:1px solid rgba(217,173,85,.6);border-radius:4px;padding:24px 22px;margin:0 0 22px;box-shadow:0 10px 30px rgba(0,0,0,.35);outline:1px solid rgba(217,173,85,.28);outline-offset:-8px}
+.frame::before,.frame::after{content:"";position:absolute;width:12px;height:12px;background:var(--gold);transform:rotate(45deg);top:-6px;left:calc(50% - 6px);box-shadow:0 0 0 3px var(--bg)}
+.frame::after{top:auto;bottom:-6px}
+.frame h2{font-size:28px;text-align:center;margin-bottom:6px}
+.sub{text-align:center;color:var(--mute);font-style:italic;margin:0 0 16px}
+.lead{font-size:20px}
+.muted{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:2px;border:0;background:var(--gl);color:#2b0a10;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:19px;letter-spacing:.02em;box-shadow:0 0 0 1px #5a3a12,0 4px 14px rgba(0,0,0,.4)}
+.btn.ghost{background:transparent;color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold)}
+.btn.small{min-height:44px;padding:8px 18px;font-size:17px}
+input[type=text]{width:100%;min-height:50px;font:inherit;font-size:18px;background:#140408;color:var(--ink);border:1px solid var(--gold3);border-radius:2px;padding:10px 14px;margin:6px 0 18px}
+label{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:18px;color:var(--gold2)}
+</style>
+<main><div class="wrap" id="app">
+  <div class="frame"><p class="lead" style="text-align:center;font-style:italic">The candles are being lit…</p></div>
+</div></main>
+
+<style>
+.castle-card{padding-bottom:14px}
+.castle{display:block;width:100%;height:auto;margin:4px 0 4px}
+.count{display:flex;justify-content:center;align-items:baseline;gap:10px;margin:2px 0 2px}
+.count b{font-family:"Cormorant Garamond",serif;font-size:clamp(46px,13vw,64px);font-weight:700;line-height:1}
+.count span{font-style:italic;color:var(--mute)}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;border-top:1px solid rgba(217,173,85,.3);padding-top:14px;text-align:center}
+.meta b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold2);line-height:1.1}
+.meta span{font-size:15px;color:var(--mute)}
+.meta .sh{display:flex;justify-content:center;gap:4px;min-height:34px;align-items:center}
+.meta .sh svg{width:26px;height:30px}
+.letter p{margin:8px 0}
+.letter .bad{color:#ffc2c5}
+.letter .sig{text-align:right;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:var(--gold2);margin-top:12px}
+.verdict{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:25px;text-align:center;line-height:1.25;margin:10px 0 4px}
+.tiers{display:grid;gap:14px}
+.tier{background:linear-gradient(170deg,var(--t1),var(--t2));border:1px solid rgba(217,173,85,.45);border-radius:3px;padding:16px 18px;transition:border-color .2s}
+.th{text-align:left;width:100%;background:none;border:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:center}
+.tier:hover{border-color:var(--gold)}
+.tier.on{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),0 0 30px rgba(255,190,110,.12)}
+.tier .t{grid-row:span 3;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:28px;line-height:.9;color:#2b0a10;background:var(--gl);box-shadow:0 0 0 3px #3a0f18,0 0 0 4px var(--gold3)}
+.tier .t small{display:block;font-size:13px}
+.tier h3{font-size:25px}
+.tier .s{font-size:16px;color:var(--mute);font-style:italic}
+.tier .r{font-size:15px;color:var(--gold2)}
+.detail{grid-column:1/-1;margin-top:12px;padding-top:14px;border-top:1px solid rgba(217,173,85,.3)}
+.detail ol{margin:0 0 16px;padding-left:22px}
+.detail li{margin:4px 0}
+.opt-mind{list-style:none;margin:10px 0 0 -22px!important}
+.opt-mind label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border:1px dashed rgba(217,173,85,.5);border-radius:3px;cursor:pointer;color:var(--ink)}
+.opt-mind input{appearance:none;width:24px;height:24px;margin:2px 0 0;border:1.5px solid var(--gold);border-radius:3px;background:#140408;display:grid;place-items:center;cursor:pointer}
+.opt-mind input:checked{background:var(--gl)}
+.opt-mind input:checked::after{content:"";width:6px;height:11px;border:solid #2b0a10;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.opt-mind em{display:block;font-size:15px;color:var(--gold2)}
+.suggest{margin:0 0 16px;padding:10px 14px;border:1px dashed rgba(217,173,85,.45);border-radius:3px;font-size:17px;color:var(--mute)}
+.suggest span{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;color:var(--gold2);font-size:17px}
+.sealed{text-align:center}
+.wax{width:86px;height:86px;margin:2px auto 12px;border-radius:47% 53% 50% 50%;background:radial-gradient(circle at 38% 32%,#d0414b,#8a1520 62%,#5a0d14);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:34px;color:#f5cfa9;box-shadow:0 0 0 5px rgba(138,21,32,.6),0 8px 22px rgba(0,0,0,.55)}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center}
+.gauge svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.gauge b{display:block;font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:700;line-height:1;margin-top:-6px}
+.gauge .gl{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;color:var(--ink)}
+.gauge .lv{display:block;font-style:italic;color:var(--mute);font-size:16px}
+.nights-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px 4px}
+.ng{display:grid;justify-items:center;gap:2px;font-size:12px;color:#8f7868;font-family:"Cormorant Garamond",serif;font-weight:600}
+.ng svg{width:100%;max-width:30px;height:46px}
+.ng.today{color:var(--gold2)}
+.ng.today svg{filter:drop-shadow(0 0 6px rgba(255,200,120,.7))}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:15px;color:var(--mute);margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:14px;height:22px}
+details.tools{margin:8px 0 0;color:var(--mute);font-size:16px;text-align:center}
+details.tools summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--gold2)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0}
+.big{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(60px,18vw,96px);text-align:center;line-height:1;margin:6px 0 0}
+.bars{display:grid;gap:10px;margin:18px 0}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:16px}
+.bar div{height:10px;border-radius:5px;background:#140408;box-shadow:inset 0 0 0 1px rgba(217,173,85,.3);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--gl)}
+.bar.s div i{background:var(--sage)}.bar.m div i{background:var(--red)}
+.foot{text-align:center}
+.wcard.opened{background:none;border:0;outline:0;box-shadow:none;padding:0}
+.scroll{width:100%;margin:0 auto 22px}
+.roll{position:relative;height:28px;margin:0 -10px;border-radius:14px;background:linear-gradient(180deg,#8a6234 0%,#e9d3a0 35%,#f6e7c2 50%,#c9a56a 75%,#6f4c25 100%);box-shadow:0 6px 14px rgba(0,0,0,.55);z-index:2}
+.roll::before,.roll::after{content:"";position:absolute;top:2px;width:22px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f4dc9c,#a9792e 60%,#5a3a12);box-shadow:0 0 0 2px #3a2410}
+.roll::before{left:-14px}.roll::after{right:-14px}
+.paper{overflow:hidden;max-height:0;margin:-6px 0;background:radial-gradient(ellipse at 50% 35%,#f7ebcc 0%,#eedcb0 50%,#dcc28c 100%);box-shadow:inset 0 0 50px rgba(110,70,25,.5),inset 0 14px 18px -10px rgba(60,35,10,.55),inset 0 -14px 18px -10px rgba(60,35,10,.55);transition:max-height 1.5s cubic-bezier(.3,.7,.2,1)}
+.scroll.unroll .paper{max-height:1600px}
+.pin{padding:30px 24px 26px;text-align:center;color:#3a2213;font-family:"IM Fell English",Georgia,serif}
+.pfrom{font-style:italic;font-size:17px;color:#7a4a1e;margin:0}
+.pgreet{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(40px,11vw,54px);line-height:1.05;color:#5a1a12;margin:10px 0 4px}
+.pnight{font-size:17px;letter-spacing:.04em;color:#6a4520;margin:0}
+.pflour{display:block;width:min(260px,75%);height:20px;margin:14px auto 12px}
+.pbody{text-align:left;font-size:20px;line-height:1.5}
+.pbody p{margin:10px 0}.pbody .bad{color:#8a1520}
+.pstats{font-style:italic;font-size:16px;color:#6a4520;border-top:1px solid rgba(90,50,20,.3);padding-top:12px;margin:16px 0 6px}
+.psig{text-align:right;font-family:"Pinyon Script",cursive;font-size:32px;line-height:1.1;color:#5a1a12;margin:14px 0 0}
+.psig small{display:block;font-family:"IM Fell English",serif;font-style:italic;font-size:16px;color:#6a4520}
+.pwax{width:58px;height:58px;margin:14px 0 0 auto;border-radius:48% 52% 50% 50%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#d8434e,#8a1520 60%,#560b13);color:#f5cfa9;font-family:"Cormorant Garamond",serif;font-weight:700;font-style:italic;font-size:21px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.wcard.opened .lb{animation:none}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.duo .bmini{margin:0;align-content:start;padding:14px 12px}
+.duo .bmini .bl{font-size:19px}
+.duo .bo{text-align:left;font-size:13px}
+.mnow{display:grid;justify-items:center;gap:4px;padding:4px 0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:18px;color:var(--gold2);text-align:center}
+.mnow svg{width:30px;height:42px}
+.msheet .mb{cursor:pointer}
+.msheet .mood h2{font-size:clamp(30px,9vw,42px)}
+.bmini{display:grid;gap:10px;width:100%;margin:0 0 22px;padding:16px 18px;text-align:left;background:linear-gradient(170deg,var(--f1),var(--f2));border:1px solid rgba(217,173,85,.6);border-radius:4px}
+.bmini .bl{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;color:var(--gold2)}
+.bq{display:grid;gap:4px}
+.bn{font-size:16px}.bn b{font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--gold2)}.bn em{color:var(--mute);font-size:15px}
+.bt{display:block;height:8px;border-radius:4px;background:#140408;box-shadow:inset 0 0 0 1px rgba(217,173,85,.3);overflow:hidden}
+.bt i{display:block;height:100%;background:var(--gl)}
+.bo{font-style:italic;font-size:14px;color:var(--mute);text-align:right}
+#bmsheet{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:radial-gradient(70% 50% at 50% 45%,rgba(255,190,110,.14),transparent 70%),radial-gradient(130% 100% at 50% 0%,var(--r1),var(--velvet) 55%,var(--r3));cursor:pointer;animation:win .35s ease-out;overflow-y:auto}
+#bmsheet.out{opacity:0;transition:opacity .3s}
+.bmc{width:min(560px,100%);text-align:center}
+.bmc h2{font-size:clamp(34px,10vw,46px)}
+.bmc .gauges{margin:20px 0}
+.bmx{font-size:17px;color:var(--mute);margin:10px auto;max-width:44ch}
+.bmclose{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--gold2);margin-top:22px}
+:root[data-room=library]{--r1:#1f4a33;--velvet:#143224;--r3:#08140e;--bg:#08110c;--f1:#12291d;--f2:#0b1a12;--t1:#183626;--t2:#0f2218}
+:root[data-room=armoury]{--r1:#3a434d;--velvet:#262d35;--r3:#0e1114;--bg:#0d1013;--f1:#1f252c;--f2:#14181d;--t1:#2a323b;--t2:#1a1f25}
+:root[data-room=tower]{--r1:#3a2a66;--velvet:#231a42;--r3:#0b0816;--bg:#0b0914;--f1:#1d1636;--f2:#120e24;--t1:#2a2050;--t2:#1a1434}
+body{transition:background .8s}
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px;border-top:1px solid rgba(217,173,85,.3);padding-top:14px}
+.room{display:grid;justify-items:center;gap:2px;padding:8px 2px;min-height:44px;border:1px solid rgba(217,173,85,.3);border-radius:3px;background:rgba(0,0,0,.2);font-family:"Cormorant Garamond",serif;font-weight:600;font-size:15px;line-height:1.1;text-align:center}
+.room small{font-family:"EB Garamond",serif;font-weight:400;font-size:12px;color:var(--mute)}
+.room svg{width:22px;height:26px}
+.room.on{border-color:var(--gold2);background:rgba(217,173,85,.14)}
+.room[disabled]{opacity:.45;cursor:default}
+.newroom{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:20px;color:var(--gold2);margin:12px 0 0}
+.mrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mb{display:grid;justify-items:center;gap:4px;padding:8px 2px;min-height:44px;border:1px solid rgba(217,173,85,.3);border-radius:3px;background:rgba(0,0,0,.18)}
+.mb svg{width:26px;height:36px}
+.mb span{font-size:13px;color:var(--mute);font-family:"Cormorant Garamond",serif;font-weight:600}
+.mb.on{border-color:var(--gold2);background:rgba(217,173,85,.12)}.mb.on span{color:var(--gold2)}
+.mstrip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;align-items:end;height:50px;margin:18px 0 6px;border-bottom:1px solid rgba(217,173,85,.3)}
+.mstrip i{display:block;background:#6b4a3a;border-radius:2px 2px 0 0}.mstrip i.k{background:var(--gold)}
+.mleg{font-size:14px;color:var(--mute);text-align:center;margin:0}
+.mleg span{display:inline-block;width:10px;height:10px;border-radius:2px;background:#6b4a3a;margin:0 4px 0 10px}.mleg span.k{background:var(--gold);margin-left:0}
+.mres{text-align:center;font-style:italic;margin:12px 0 0}
+.mres b{color:var(--gold2);font-style:normal}
+.invite .paper{max-height:none;transition:none}
+.invite .pgreet{font-size:clamp(42px,12vw,58px)}
+.invite label{display:block;margin-top:18px;font-family:"IM Fell English",serif;font-style:italic;font-size:18px;color:#5a1a12;text-align:center}
+.invite input[type=text]{background:rgba(255,248,230,.6);color:#3a2213;border:0;border-bottom:1.5px solid #7a4a1e;border-radius:0;text-align:center;font-family:"Pinyon Script",cursive;font-size:30px;padding:4px 10px}
+.leaf{position:relative;text-align:center;color:#3a2213;padding:24px 22px 20px;margin:6px 0 16px;border-radius:2px;background:radial-gradient(ellipse at 50% 40%,#f6e9c9 0%,#ecd9ac 55%,#d9be87 100%);box-shadow:inset 0 0 36px rgba(110,70,25,.45),0 8px 24px rgba(0,0,0,.45)}
+.leaf.reveal{animation:unfold .9s ease-out}
+.leaf.inshelf{margin:4px 10px 12px;box-shadow:inset 0 0 28px rgba(110,70,25,.4)}
+.leaf .lk{font-family:"IM Fell English",serif;font-style:italic;font-size:15px;color:#7a4a1e;margin:0 0 10px}
+.leaf .fa{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:24px;line-height:1.9;color:#4a1410;margin:0 0 10px}
+.leaf .lx{font-family:"IM Fell English",Georgia,serif;font-size:20px;line-height:1.45;margin:0 0 12px}
+.leaf .la{font-family:"Pinyon Script",cursive;font-size:30px;line-height:1.1;color:#5a1a12;margin:0}
+.leaf .ls{font-family:"IM Fell English",serif;font-style:italic;font-size:14px;color:#7a5a3a;margin:2px 0 12px}
+.leaf .lw{font-family:"IM Fell English",serif;font-size:16px;border-top:1px solid rgba(90,50,20,.3);padding-top:10px;margin:0;color:#4a2a14}
+.reward{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:20px;color:var(--gold2);margin:16px 0 4px}
+.wcard .lb{display:none}
+.wcard.opened .lb{display:block;animation:unfold .6s ease-out}
+.wcard.opened .envelope{display:none}
+@keyframes unfold{from{opacity:0;transform:translateY(10px) scaleY(.96)}to{opacity:1;transform:none}}
+.envelope{padding:18px 0 8px}
+.envelope .from{font-size:22px}
+.seal{width:132px;height:132px;margin:26px auto 14px;display:grid;place-items:center;border:0;border-radius:48% 52% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 36% 30%,#d8434e,#8a1520 60%,#560b13);box-shadow:0 0 0 7px rgba(138,21,32,.55),0 0 0 9px rgba(217,173,85,.35),0 12px 30px rgba(0,0,0,.6);animation:pulse 2.4s ease-in-out infinite;transition:transform .35s,opacity .35s}
+.seal span{font-family:"Cormorant Garamond",serif;font-weight:700;font-style:italic;font-size:46px;color:#f5cfa9;text-shadow:0 2px 0 #5a0d14,0 -1px 0 #f7a0a0}
+.seal.broken{transform:scale(1.25) rotate(-12deg);opacity:0}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 7px rgba(138,21,32,.55),0 0 0 9px rgba(217,173,85,.35),0 12px 30px rgba(0,0,0,.6),0 0 0 rgba(255,190,110,0)}50%{box-shadow:0 0 0 7px rgba(138,21,32,.55),0 0 0 9px rgba(217,173,85,.35),0 12px 30px rgba(0,0,0,.6),0 0 40px rgba(255,190,110,.35)}}
+.hint{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--gold2);margin:0}
+.phys{text-align:left;margin:14px 0 4px;padding:14px 16px;border:1px solid rgba(217,173,85,.35);border-radius:3px;background:rgba(0,0,0,.18)}
+.phys h3,.quiz .qq{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:23px;color:var(--gold2);margin:2px 0 6px;line-height:1.15}
+.phys p{margin:0;font-size:17px}
+.pk{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;color:var(--gold);font-size:17px;margin:0}
+.quiz .qq{text-align:center;font-size:25px;margin:4px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{min-height:52px;padding:10px 16px;border-radius:3px;border:1px solid rgba(217,173,85,.5);background:#1d070c;font-size:18px;text-align:left}
+.opt:not([disabled]):hover{border-color:var(--gold2)}
+.opt.right{border-color:#9fbca8;background:#1f2c22;color:#dff0e3}
+.opt.wrong{border-color:var(--red);background:#331015;color:#ffd5d8}
+.opt[disabled]{cursor:default}
+.explain{margin:14px 0 16px;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(0,0,0,.2)}
+.explain p{margin:4px 0}
+.shelf{display:grid;gap:6px}
+.vol{border:1px solid rgba(217,173,85,.3);border-radius:3px;background:rgba(0,0,0,.18)}
+.vol summary,.vol.locked{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;min-height:46px;padding:6px 12px;cursor:pointer;list-style:none}
+.vol summary::-webkit-details-marker{display:none}
+.vol.locked{cursor:default;opacity:.55;grid-template-columns:2.2em minmax(0,1fr)}
+.vol.locked .vt{font-size:17px;font-style:italic}
+.vn{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);font-size:19px}
+.vt{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:19px}
+.vc{font-size:14px;font-style:italic;color:var(--mute)}
+.vol[open]{border-color:var(--gold)}
+.vol p{margin:0;padding:0 14px 14px 3.4em;font-size:17px}
+.note{text-align:center;font-size:14px;font-style:italic;color:var(--mute);margin:12px 0 0}
+#welcome{position:fixed;inset:0;z-index:50;overflow-y:auto;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(70% 50% at 50% 40%,rgba(255,190,110,.16),transparent 70%),radial-gradient(130% 100% at 50% 0%,#5c1420,#2a070d 55%,#120408);animation:win .5s ease-out}
+#welcome.out{opacity:0;transition:opacity .45s}
+@keyframes win{from{opacity:0}to{opacity:1}}
+.wcard{position:relative;width:min(520px,100%);text-align:center;background:linear-gradient(170deg,#33101a,#1d070c);border:1px solid var(--gold);outline:1px solid rgba(217,173,85,.35);outline-offset:-9px;border-radius:4px;padding:30px 24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 90px rgba(255,190,110,.12)}
+.mono{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-style:italic;font-size:30px;color:#2b0a10;background:var(--gl);box-shadow:0 0 0 3px #33101a,0 0 0 4px var(--gold3)}
+.from{font-style:italic;color:var(--gold2);margin:0}
+.wcard h2{font-size:clamp(32px,9vw,44px);margin:6px 0 2px}
+.wn{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:20px;color:var(--mute);margin:0}
+.wcard .flour{margin:12px auto 10px}
+.wl{text-align:left;font-size:19px}.wl p{margin:8px 0}.wl .bad{color:#ffc2c5}
+.wst{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:16px 0 4px;padding-top:12px;border-top:1px solid rgba(217,173,85,.3);font-family:"Cormorant Garamond",serif;font-weight:600;font-size:18px;color:var(--gold2)}
+.wcard .sig{text-align:right;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:var(--gold2);margin:16px 0 20px;line-height:1.3}
+.foot{text-align:center;font-size:14px;color:#8f7868;padding:0 18px 34px;font-style:italic}
+</style>
+<footer class="foot">A private game. Progress is kept on this device.</footer>
+
+<script>
+{
+const HOST='Lady McF', KEY='the-traitor-v2', TOTAL=30, MAXSH=3, REWARD={brief:1,standard:2,grand:3}, GAIN={brief:[3,3],standard:[6,6],grand:[10,5]}, LOSS=7;
+const clamp=v=>Math.max(0,Math.min(100,v));
+const LEVEL=v=>v>80?'Unbreakable':v>60?'Strong':v>40?'Steady':v>20?'Weary':'Fading';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cnd=n=>n+' candle'+(n===1?'':'s');
+
+const QUICK=['20 push-ups (knees down is fine)','A 30-second plank','30 jumping jacks','10 lunges on each leg','15 glute bridges','A 30-second wall sit','8 burpees','20 calf raises','45 seconds of high knees','12 chair dips','10 slow superman holds','20 mountain climbers'];
+const MICRO=['Three slow breaths at an open window','Say one thing you are grateful for, out loud','One minute with your eyes closed, doing nothing','Drink a full glass of water, slowly','Look at something far away for 30 seconds'];
+const MID=['4 minutes of box breathing: in for 4, hold 4, out 4, hold 4','5 minutes stretching neck, shoulders and hips','A 5-minute walk outside, phone left behind','Two minutes at a window, doing absolutely nothing'];
+const GRAND=['A 30-minute Strength workout on Apple Fitness+','A 30-minute HIIT workout on Apple Fitness+','A 30-minute Yoga session on Apple Fitness+','A 20-minute Core workout and a 10-minute Mindful Cooldown on Apple Fitness+','A 30-minute Pilates session on Apple Fitness+','A 45-minute brisk walk, no headphones','A 30-minute Kickboxing workout on Apple Fitness+','A 30-minute Dance workout on Apple Fitness+'];
+const GMIND=['End with a 5-minute Meditation on Apple Fitness+','Two minutes of silence before you pick up your phone again','Close with a Mindful Cooldown on Apple Fitness+'];
+const MORNING=['The castle stirred in the night, and you are still standing. Breakfast is served in the great hall.','Somewhere in these walls an excuse is sharpening its knife. Choose your mission before it chooses for you.','The fire is lit and the porridge is warm. Every candle you light today is one the Traitor cannot touch.','Another grey dawn over the glen. Trust no one, least of all the voice that whispers “later”.','The candles burned low last night. Light a few more before the day runs away with you.','The Traitor slept badly. Your discipline is getting under his cloak.','Faithful or not, the castle only counts what you do today.'];
+
+const FACTS=[
+{c:'Body',t:'Muscle after thirty',x:'From around the age of 30, adults slowly lose muscle each decade if they do nothing about it. Strength training is the most effective way to slow that loss.',q:'What best slows the muscle loss that comes with age?',o:['Strength training','Stretching','Drinking more water']},
+{c:'Body',t:'The good cholesterol',x:'Regular aerobic exercise tends to raise HDL, the “good” cholesterol that helps carry excess cholesterol away from the arteries, and to lower triglycerides, another fat in the blood.',q:'Which cholesterol does regular exercise tend to raise?',o:['HDL, the “good” one','LDL, the “bad” one','Neither']},
+{c:'Mind',t:'The slow breath',x:'Breathing slowly, around six breaths a minute, switches on the body’s “rest and digest” mode and can lower your heart rate within minutes.',q:'Slow breathing switches on which mode of the body?',o:['Rest and digest','Fight or flight','Deep sleep']},
+{c:'Body',t:'The official prescription',x:'The World Health Organization recommends that adults get 150 to 300 minutes of moderate activity a week, plus muscle-strengthening work on at least two days.',q:'On how many days a week does the WHO recommend strength work?',o:['At least two','At least five','Once a month']},
+{c:'Body',t:'Strength and a long life',x:'A large review in 2022 linked muscle-strengthening activity with a 10 to 17 percent lower risk of dying early from any cause, from heart disease or from cancer.',q:'Strength training is linked with a lower risk of…',o:['Dying early','Catching colds','Needing glasses']},
+{c:'Mind',t:'Sleep and hunger',x:'After a short night, hunger hormones shift: ghrelin, which makes you hungry, goes up, and leptin, which makes you feel full, goes down.',q:'What tends to happen to hunger after a poor night’s sleep?',o:['It goes up','It goes down','Nothing changes']},
+{c:'Body',t:'Muscle and blood sugar',x:'Muscle is where most of the sugar from a meal ends up being stored and used. More active muscle helps keep blood sugar steady.',q:'Which tissue takes up most of the sugar from a meal?',o:['Muscle','Fat','The brain']},
+{c:'Mind',t:'Movement and mood',x:'Reviews of hundreds of trials have found that walking, jogging, yoga and strength training can noticeably ease symptoms of depression. It works alongside professional care, not instead of it.',q:'Which of these can ease low mood, according to research?',o:['Walking, yoga and strength training','Nothing but medication','Only extreme workouts']},
+{c:'Body',t:'The magic of steps',x:'Studies following thousands of adults link around 7,000 steps a day with a clearly lower risk of early death than 2,000 steps. Every extra thousand helps.',q:'Around how many daily steps are linked with a clearly lower risk?',o:['About 7,000','About 700','At least 30,000']},
+{c:'Body',t:'Bones love a load',x:'Bones respond to being loaded. Strength training and impact, like brisk walking or jumping, help keep them dense, which lowers the risk of fractures later in life.',q:'What keeps bones dense?',o:['Putting them under load','Resting them as much as possible','Avoiding stairs']},
+{c:'Mind',t:'The green prescription',x:'Spending around 20 to 30 minutes in a green space has been shown to lower cortisol, the body’s main stress hormone.',q:'Which stress hormone drops after time in nature?',o:['Cortisol','Insulin','Melatonin']},
+{c:'Body',t:'The trouble with sitting',x:'Breaking up long stretches of sitting with a few minutes of movement every half hour or so helps the body handle blood sugar after meals.',q:'How often is it worth breaking up long sitting?',o:['Every half hour or so','Once a day','There is no need']},
+{c:'Mind',t:'A bigger memory',x:'In a study of older adults, a year of regular walking increased the size of the hippocampus, a brain area key for memory, by about 2 percent.',q:'Which brain area grew with regular walking?',o:['The hippocampus, for memory','The visual cortex, for sight','The brainstem, for breathing']},
+{c:'Body',t:'Steady on your feet',x:'Exercise programmes that train balance and strength reduce the rate of falls in older people by around a quarter.',q:'By how much do balance and strength training cut falls in older people?',o:['Around a quarter','Not at all','Almost completely']},
+{c:'Mind',t:'The grateful pen',x:'Writing down a few things you are grateful for, regularly, is linked with small but real improvements in mood and sleep.',q:'Regular gratitude writing is linked with better…',o:['Mood and sleep','Eyesight','Hair growth']},
+{c:'Body',t:'Pressure falls',x:'Regular aerobic exercise lowers resting blood pressure. In people with high blood pressure, the effect can be close to that of some medicines.',q:'Regular aerobic exercise tends to make resting blood pressure…',o:['Lower','Higher','No different']},
+{c:'Mind',t:'Morning light',x:'Getting daylight in the first hours after waking helps set your body clock, which makes it easier to feel sleepy at the right time at night.',q:'What helps set your body clock in the morning?',o:['Daylight','A strong coffee','Checking your emails']},
+{c:'Body',t:'The handshake test',x:'Grip strength is a simple measure doctors use. In large studies, a weaker grip predicts a higher risk of heart disease and early death.',q:'What does a weak grip tend to predict?',o:['Higher health risks','Better sleep','Nothing at all']},
+{c:'Mind',t:'Tired in a good way',x:'Regular physical activity helps people fall asleep faster and sleep more deeply. Just keep very intense workouts away from bedtime if they keep you awake.',q:'Regular exercise tends to make sleep…',o:['Deeper','Shorter','Lighter']},
+{c:'Body',t:'The engine of longevity',x:'Cardio fitness, how well your heart and lungs deliver oxygen, is one of the strongest predictors of a long life. Short bursts of hard effort are a good way to raise it.',q:'Which is one of the strongest predictors of a long life?',o:['Cardio fitness','Shoe size','Height']},
+{c:'Mind',t:'A glass of clarity',x:'Even mild dehydration, losing 1 to 2 percent of your body weight in fluid, can make attention, mood and energy dip.',q:'Mild dehydration can affect your…',o:['Attention and mood','Eye colour','Fingerprints']},
+{c:'Body',t:'The heart is a muscle',x:'Regular exercise trains the heart to pump more blood with each beat. That is why fit people often have a lower resting heart rate.',q:'Why do fit people often have a lower resting heart rate?',o:['Each beat pumps more blood','Their heart is smaller','They breathe less']},
+{c:'Mind',t:'Ink for worries',x:'Writing freely about what is worrying you for a few minutes can help untangle your thoughts and make it easier to stop going round in circles.',q:'Writing about your worries can help you…',o:['Stop going round in circles','Grow taller','Need less sleep']},
+{c:'Body',t:'The metabolism myth',x:'Muscle burns more energy at rest than fat, so building strength gives your metabolism a nudge. The effect is real but smaller than many people think.',q:'Building muscle raises the energy you burn at rest…',o:['A little','Enormously','Not at all']},
+{c:'Mind',t:'Good company',x:'Strong social ties are linked with a longer life. Researchers compare the effect of loneliness to well-known risks like smoking.',q:'Strong social ties are linked with…',o:['A longer life','Shorter sleep','Higher cholesterol']},
+{c:'Body',t:'Strength is built at rest',x:'After strength training, muscles repair and rebuild over the next day or two. Rest days are when much of the strengthening actually happens.',q:'When does much of the strengthening actually happen?',o:['During rest after training','Only during the workout','Never, after 40']},
+{c:'Mind',t:'How habits are made',x:'On average, a new habit takes around two months to feel automatic. Research found that missing a single day does not ruin the process.',q:'Does missing one day ruin a new habit?',o:['No','Yes, start again','Only on Mondays']},
+{c:'Body',t:'Every burst counts',x:'Short bursts of vigorous activity in daily life, like taking the stairs briskly for a minute or two, are linked with a lower risk of early death.',q:'Do short bursts of vigorous activity count?',o:['Yes','No, only long sessions','Only if over an hour']},
+{c:'Mind',t:'The music of reward',x:'Listening to music you love releases dopamine, the brain’s reward chemical, the same one involved in good food and other pleasures.',q:'Which reward chemical does your favourite music release?',o:['Dopamine','Adrenaline','Insulin']},
+{c:'Body',t:'The last lesson',x:'The benefits of exercise fade within weeks of stopping. That is why showing up regularly matters more than any single heroic workout.',q:'What matters most for lasting benefits?',o:['Showing up regularly','One huge workout','Expensive equipment']}
+];
+const READS=[
+{k:'Philosophy',a:'Marcus Aurelius',s:'Meditations, Book V · tr. George Long, 1862',x:'In the morning when thou risest unwillingly, let this thought be present: I am rising to the work of a human being.',w:'For the mornings when the bed wins the first round.'},
+{k:'Persian poetry',a:'Omar Khayyam',s:'Rubaiyat · our translation',fa:'این قافلهٔ عمر عجب می‌گذرد\nدریاب دمی که با طرب می‌گذرد',x:'How strangely the caravan of life goes by.\nSeize the moment that passes in joy.',w:'Today’s ten minutes will never come round again.'},
+{k:'English poetry',a:'William Ernest Henley',s:'Invictus, 1888',x:'It matters not how strait the gate,\nHow charged with punishments the scroll,\nI am the master of my fate,\nI am the captain of my soul.',w:'The only Traitor in this castle answers to you.'},
+{k:'Psychology',a:'William James',s:'The Principles of Psychology, 1890',x:'The great thing, then, in all education, is to make our nervous system our ally instead of our enemy.',w:'Thirty nights is how you recruit that ally.'},
+{k:'Persian poetry',a:'Hafez',s:'Divan · our translation',fa:'درخت دوستی بنشان که کام دل به بار آرد\nنهال دشمنی برکن که رنج بی‌شمار آرد',x:'Plant the tree of friendship, for it bears the heart’s desire.\nUproot the sapling of enmity, for it brings sorrow without end.',w:'Make friends with your own body. It is on your side.'},
+{k:'Philosophy',a:'Epictetus',s:'Enchiridion, 1 · our translation',x:'Some things are within our power, and some are not.',w:'The weather, the inbox and the meetings are not. Ten squats are.'},
+{k:'English poetry',a:'Robert Burns',s:'To a Mouse, 1785',x:'The best-laid schemes o’ mice an’ men\nGang aft agley.',w:'Plans go wrong. That is exactly what the five-minute mission is for.'},
+{k:'Persian poetry',a:'Rumi',s:'Masnavi, opening line · our translation',fa:'بشنو این نی چون شکایت می‌کند\nاز جدایی‌ها حکایت می‌کند',x:'Listen to this reed, how it complains,\ntelling the tale of separations.',w:'Rumi opens his great poem by asking us simply to listen. Two quiet minutes count.'},
+{k:'Psychology',a:'William James',s:'The Principles of Psychology, 1890',x:'Never suffer an exception to occur till the new habit is securely rooted in your life.',w:'Which is precisely what this castle is for.'},
+{k:'Philosophy',a:'Seneca',s:'On the Shortness of Life · our translation',x:'It is not that we have a short time to live, but that we waste a great deal of it.',w:'Half an hour is hiding somewhere in every day.'},
+{k:'English poetry',a:'William Blake',s:'Auguries of Innocence, c. 1803',x:'To see a World in a Grain of Sand\nAnd a Heaven in a Wild Flower,\nHold Infinity in the palm of your hand\nAnd Eternity in an hour.',w:'One minute, fully lived, is enough for today.'},
+{k:'Persian poetry',a:'Saadi',s:'Gulistan · our translation',fa:'بنی‌آدم اعضای یکدیگرند\nکه در آفرینش ز یک گوهرند',x:'Human beings are limbs of one another,\nmade in creation from a single essence.',w:'Call someone today. Good company is health too.'},
+{k:'Philosophy',a:'Aristotle',s:'Nicomachean Ethics, II · our translation',x:'We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.',w:'Nobody becomes fit by intending to be fit.'},
+{k:'English poetry',a:'Emily Dickinson',s:'“Hope” is the thing with feathers, 1891',x:'“Hope” is the thing with feathers –\nThat perches in the soul –\nAnd sings the tune without the words –\nAnd never stops – at all –',w:'Hope works the way habits do: quietly, every day.'},
+{k:'Persian poetry',a:'Persian proverb',s:'Our translation',fa:'صبر تلخ است ولیکن بر شیرین دارد',x:'Patience is bitter, but its fruit is sweet.',w:'Halfway through. The sweet part is on its way.'},
+{k:'Psychology',a:'William James',s:'The Gospel of Relaxation, 1899',x:'Action seems to follow feeling, but really action and feeling go together.',w:'Do not wait to feel like it. Move, and the feeling follows.'},
+{k:'Philosophy',a:'Blaise Pascal',s:'Pensées · our translation',x:'All the unhappiness of men comes from one single thing: not knowing how to stay quietly in a room.',w:'Two minutes at the window is a philosophical act.'},
+{k:'English poetry',a:'Robert Burns',s:'My Heart’s in the Highlands, 1789',x:'My heart’s in the Highlands, my heart is not here;\nMy heart’s in the Highlands, a-chasing the deer.',w:'Get outside today. Even a city street will do.'},
+{k:'Persian poetry',a:'Hafez',s:'Divan · our translation',fa:'عاقبت منزل ما وادی خاموشان است\nحالیا غلغله در گنبد افلاک انداز',x:'In the end our home is the valley of the silent.\nFor now, raise a joyful clamour beneath the dome of the heavens.',w:'Make some noise while you can. Jumping jacks count.'},
+{k:'Philosophy',a:'Lao Tzu',s:'Tao Te Ching, 64 · our translation',x:'A journey of a thousand miles begins beneath your feet.',w:'Today’s mission is one step. Take it.'},
+{k:'English poetry',a:'John Keats',s:'Endymion, 1818',x:'A thing of beauty is a joy for ever:\nIts loveliness increases; it will never\nPass into nothingness.',w:'Notice one beautiful thing today, and keep it.'},
+{k:'Psychology',a:'William James',s:'The Principles of Psychology, 1890',x:'Seize the very first possible opportunity to act on every resolution you make.',w:'Do not negotiate with the Traitor. Start.'},
+{k:'Persian poetry',a:'Omar Khayyam',s:'Rubaiyat · our translation',fa:'از دی که گذشت هیچ از او یاد مکن\nفردا که نیامده است فریاد مکن',x:'Of yesterday, now gone, keep no memory.\nFor tomorrow, not yet come, raise no cry.',w:'Missed a night? Yesterday is gone. Today is a fresh candle.'},
+{k:'Philosophy',a:'Michel de Montaigne',s:'Essays, Of Solitude · our translation',x:'The greatest thing in the world is to know how to belong to oneself.',w:'Thirty minutes that belong to nobody but you.'},
+{k:'English poetry',a:'William Wordsworth',s:'The World Is Too Much with Us, 1807',x:'The world is too much with us; late and soon,\nGetting and spending, we lay waste our powers.',w:'Put the phone down for the length of one mission.'},
+{k:'Philosophy',a:'Heraclitus',s:'Fragment, as quoted by Plato · our translation',x:'You cannot step twice into the same river.',w:'Every session changes you, even when you cannot see it yet.'},
+{k:'Persian poetry',a:'Rumi',s:'Masnavi · our translation',fa:'هر کسی کو دور ماند از اصل خویش\nباز جوید روزگار وصل خویش',x:'Whoever is kept far from his source\nlongs to return to the day of union.',w:'Coming back after a bad day is part of the path.'},
+{k:'Philosophy',a:'Marcus Aurelius',s:'Meditations, Book X · tr. George Long, 1862',x:'No longer talk at all about the kind of man that a good man ought to be, but be such.',w:'Nearly there. Less talking, more being.'},
+{k:'English prose',a:'Henry David Thoreau',s:'Walden, 1854',x:'I went to the woods because I wished to live deliberately, to front only the essential facts of life.',w:'Deliberate is the opposite of autopilot.'},
+{k:'English poetry',a:'Alfred, Lord Tennyson',s:'Ulysses, 1842',x:'Made weak by time and fate, but strong in will\nTo strive, to seek, to find, and not to yield.',w:'The last reading. Not to yield.'}
+];
+/* castle facade: each window is one candle */
+const WIN=(()=>{const w=[];
+  for(const x0 of[33,313])for(let r=0;r<7;r++)for(let c=0;c<3;c++)w.push([x0+c*19,82+r*20,10,14]);
+  for(let r=0;r<5;r++)for(let c=0;c<6;c++){if(r===4&&(c===2||c===3))continue;w.push([124+c*29,118+r*21,12,15])}
+  for(let c=0;c<2;c++)w.push([188+c*14,66,9,13]);
+  return w})();
+const ORDER=(()=>{const a=WIN.map((_,i)=>i);let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})();
+function castleSVG(lit){
+  const on=new Set(ORDER.slice(0,Math.min(lit,WIN.length)));
+  return `<svg class="castle" viewBox="0 0 400 240" role="img" aria-label="${lit} of ${WIN.length} castle windows lit">
+  <defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0c12"/><stop offset="1" stop-color="#14040a"/></linearGradient><radialGradient id="wg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+  <g fill="url(#st)" stroke="#6b4a1c" stroke-width="1">
+    <path d="M24 232V70h84v162zM304 232V70h84v162z"/><path d="M110 232V104h192v128z"/><path d="M178 104V56h56v48z"/>
+    <path d="M18 72 66 8l48 64zM298 72l48-64 48 64zM172 58l34-38 34 38z"/>
+    ${Array.from({length:8},(_,i)=>`<rect x="${110+i*25}" y="94" width="14" height="12"/>`).join('')}
+  </g>
+  <path d="M190 232v-30a16 16 0 0 1 32 0v30z" fill="#0b0204" stroke="#6b4a1c"/>
+  <path d="M66 8v-6l10 3-10 3M346 8v-6l10 3-10 3" stroke="#d9ad55" fill="#d9ad55"/>
+  ${WIN.map(([x,y,w,h],i)=>on.has(i)?`<circle cx="${x+w/2}" cy="${y+h/2}" r="${w*1.3}" fill="url(#wg)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="#ffcf6e"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="#0a0204" stroke="#3a1a1f" stroke-width=".8"/>`).join('')}
+  <path d="M0 232h400v8H0z" fill="#0b0204"/></svg>`;
+}
+
+let S=null, ui={open:null,confirm:false}, db=null, dbRef=null, dbReady=false, saving=false, again=false;
+function blank(){return{v:2,name:'',start:null,pot:0,maxPot:0,room:'',reads:0,mood:{},body:50,mind:50,shields:0,days:{},settled:0,seenDay:0,news:[],newsDay:0,off:0,updated:0}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(blank(),JSON.parse(r))}catch(e){}return blank()}
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+async function push(){if(!dbReady||!dbRef||!S.start)return;if(saving){again=true;return}saving=true;try{await dbRef.set({json:JSON.stringify(S),updated:S.updated})}catch(e){}saving=false;if(again){again=false;push()}}
+
+const pad=n=>String(n).padStart(2,'0');
+function now(){return new Date(Date.now()+(S.off||0)*864e5)}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function utc(s){const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)}
+function dayNo(){return S.start?Math.round((utc(ymd(now()))-utc(S.start))/864e5)+1:0}
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pick(arr,n,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+function missions(d){
+  let h=0;for(const c of S.start||'x')h=h*31+c.charCodeAt(0)|0;
+  const r=rng(h+d*9973);
+  return{
+    brief:{t:'5',title:'The Errand',sub:'For the day with no time at all',items:['10 squats',...pick(QUICK,2,r)],mind:pick(MICRO,1,r)[0]},
+    standard:{t:'15',title:'The Mission',sub:'Four exercises, three rounds',items:pick(QUICK,4,r).map(x=>x+', three rounds'),mind:pick(MID,1,r)[0]},
+    grand:{t:'30+',title:'The Trial',sub:'Completing it also earns a shield',items:[pick(GRAND,1,r)[0]],mind:pick(GMIND,1,r)[0]}
+  }
+}
+
+function settle(){
+  const d=Math.min(dayNo()-1,TOTAL);if(d<=S.settled)return;
+  const news=[];
+  for(let i=S.settled+1;i<=d;i++){
+    if(S.days[i]?.status==='done')continue;
+    S.body=clamp(S.body-LOSS);S.mind=clamp(S.mind-LOSS);
+    if(S.shields>0){S.shields--;S.days[i]={status:'shield'};news.push(['ok','The Traitor came for you on night '+i+'. Your shield held, though it is broken now.'])}
+    else{const loss=Math.ceil(S.pot/4);S.pot-=loss;S.days[i]={status:'murder',loss};news.push(['bad',loss?'Night '+i+' went unanswered. The Traitor crept through the corridors and snuffed out '+cnd(loss)+'.':'Night '+i+' went unanswered. The Traitor found the castle already dark.'])}
+  }
+  if(news.length)news.push(['bad','Body and mind slipped with every empty day: '+news.length*LOSS+' points lost from each.']);
+  S.settled=d;S.news=news;S.newsDay=dayNo();save();
+}
+function streak(){let d=dayNo(),n=0;if(S.days[d]?.status!=='done')d--;while(d>0&&S.days[d]?.status==='done'){n++;d--}return n}
+
+const SHIELD='<svg viewBox="0 0 24 28"><path d="M12 1 2 5v8c0 6.5 4.4 11.6 10 14 5.6-2.4 10-7.5 10-14V5z" fill="#d9ad55" stroke="#6b4a1c"/><path d="M12 5 6 7.5v5.3c0 4.2 2.6 7.6 6 9.4z" fill="#f4dc9c" opacity=".55"/></svg>';
+function candle(s){
+  const stick=s==='future'?'#5a4a44':s==='murder'?'#7a1a22':'#efe2c8';
+  const top={done:'<path d="M15 2c4 6 5 9 5 12a5 5 0 0 1-10 0c0-3 1-6 5-12z" fill="#ffcf6e"/><circle cx="15" cy="12" r="11" fill="#ffcf6e" opacity=".18"/>',
+    shield:'<g transform="translate(6 2) scale(.75)">'+SHIELD.replace(/<\/?svg[^>]*>/g,'')+'</g>',
+    murder:'<path d="m22 1 3 3-12 12-3-3z" fill="#d8d2cb"/><path d="m8 12 6 6-2 2-6-6z" fill="#e05a62"/>',
+    today:'<path d="M15 9v6" stroke="#f4dc9c" stroke-width="1.5"/>',future:'<path d="M15 12v3" stroke="#3a2a26" stroke-width="1.5"/>'}[s];
+  return `<svg viewBox="0 0 30 46">${top}<rect x="10" y="17" width="10" height="24" rx="1.5" fill="${stick}"/><path d="M5 43h20" stroke="${s==='future'?'#4a3a34':'#d9ad55'}" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+
+function gauge(label,v){
+  const a=(-90+v*1.8)*Math.PI/180,x=60+Math.sin(a)*40,y=64-Math.cos(a)*40;
+  return `<div class="gauge"><svg viewBox="0 0 120 74" role="img" aria-label="${label}: ${v} of 100">
+  <defs><linearGradient id="gg${label}" x1="0" x2="1"><stop offset="0" stop-color="#8a1520"/><stop offset=".5" stop-color="#c98a3a"/><stop offset="1" stop-color="#f4dc9c"/></linearGradient></defs>
+  <path d="M12 64a48 48 0 0 1 96 0" fill="none" stroke="#140408" stroke-width="9" stroke-linecap="round"/>
+  <path d="M12 64a48 48 0 0 1 96 0" fill="none" stroke="url(#gg${label})" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(v,.5)} 100"/>
+  <path d="M12 64a48 48 0 0 1 96 0" fill="none" stroke="#6b4a1c" stroke-width="1" transform="translate(0 0)"/>
+  <line x1="60" y1="64" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#f4dc9c" stroke-width="2.2" stroke-linecap="round"/><circle cx="60" cy="64" r="5" fill="#d9ad55" stroke="#6b4a1c"/>
+  </svg><b class="goldtext">${v}</b><span class="gl">${label}</span><span class="lv">${LEVEL(v)}</span></div>`}
+function moodSheet(d){
+  const w=document.createElement('div');w.id='bmsheet';w.className='msheet';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','How you feel');w.tabIndex=-1;
+  const fill=()=>{w.innerHTML=`<div class="bmc">${moodCard(d)}<p class="bmclose">Tap anywhere else to close</p></div>`;
+    w.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.mood=S.mood||{};const v=+b.dataset.m;if(S.mood[d]===v)delete S.mood[d];else S.mood[d]=v;save();fill();const y=scrollY;render();scrollTo(0,y)})};
+  fill();document.body.appendChild(w);document.body.style.overflow='hidden';try{w.focus()}catch(e){}
+  const close=()=>{w.classList.add('out');document.body.style.overflow='';setTimeout(()=>w.remove(),300);removeEventListener('keydown',esc2)};
+  const esc2=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc2);
+  w.onclick=close;
+}
+function bodySheet(){
+  const w=document.createElement('div');w.id='bmsheet';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Body and mind');w.tabIndex=-1;
+  w.innerHTML=`<div class="bmc"><h2 class="goldtext">Body and mind</h2><p class="sub">They rise with every mission and fall with every empty day</p><div class="gauges">${gauge('Body',S.body)}${gauge('Mind',S.mind)}</div>
+  <p class="bmx">A five-minute mission adds 3 to each. Fifteen minutes adds 6. Thirty minutes or more adds 10 to the body and 5 to the mind. The optional extra adds 2 to the mind. An empty day takes 7 from each.</p><p class="bmclose">Tap anywhere to close</p></div>`;
+  document.body.appendChild(w);document.body.style.overflow='hidden';try{w.focus()}catch(e){}
+  const close=()=>{w.classList.add('out');document.body.style.overflow='';setTimeout(()=>w.remove(),300);removeEventListener('keydown',esc2)};
+  const esc2=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc2);
+  w.onclick=close;
+}
+function setDayline(t){$('#dayline').textContent=t}
+function render(){
+  const app=$('#app'), d=dayNo();
+  if(S.start)applyRoom();else document.documentElement.dataset.room='';
+  if(S.days[d]?.status!=='done')ui.newRoom=null;
+  if(!S.start){
+    setDayline('Thirty nights in the castle');
+    app.innerHTML=`<div class="scroll unroll invite"><div class="roll"></div><div class="paper"><div class="pin">
+    <p class="pfrom">An invitation to the castle</p>
+    <h2 class="pgreet">You have been chosen</h2>
+    <svg class="pflour" viewBox="0 0 300 22" aria-hidden="true"><g fill="none" stroke="#7a4a1e" stroke-width="1.2"><path d="M4 11h104M192 11h104"/><path d="M108 11c10-9 22-9 28 0-6 9-18 9-28 0zM192 11c-10-9-22-9-28 0 6 9 18 9 28 0z"/></g><path d="M150 3l8 8-8 8-8-8z" fill="#8a1520"/></svg>
+    <div class="pbody"><p>For thirty nights, the castle will set you a mission each morning. Choose it by the time you have: five minutes, fifteen, or half an hour and more.</p>
+    <p>Each mission lights candles in the castle windows. Long missions also earn a shield. Miss a day without a shield and the Traitor walks the corridors, snuffing out a quarter of your light.</p>
+    <p>Two dials keep watch over your body and mind. They rise with every mission and sink with every empty day.</p>
+    <p>There is only one Traitor in this castle. It is you: the version of you that says “tomorrow”. Outwit him.</p></div>
+    <form id="enter"><label for="nm">Your name, Faithful</label><input type="text" id="nm" autocomplete="given-name" maxlength="30" value="${esc(ui.draft||'')}"><div style="text-align:center"><button class="btn" type="submit">Enter the castle</button></div></form><div class="pwax" style="margin:18px auto 0">LM</div></div></div><div class="roll"></div></div>`;
+    $('#enter').onsubmit=e=>{e.preventDefault();S.name=$('#nm').value.trim().slice(0,30);S.start=ymd(now());S.settled=0;S.news=[['ok','Welcome, '+(S.name||'Faithful')+'. Your thirty nights begin today. Light the first candle.']];S.newsDay=1;save();render()};
+    $('#nm').oninput=e=>ui.draft=e.target.value;
+    return;
+  }
+  settle();
+  const over=d>TOTAL||(d===TOTAL&&S.days[TOTAL]?.status==='done');
+  setDayline(over?'The final night has passed':'Night '+d+' of '+TOTAL);
+  if(over)return finale();
+  const name=S.name||'Faithful', today=S.days[d], M=missions(d);
+  let h=`<div class="frame castle-card"><h2 class="goldtext">The castle tonight</h2>
+    <div class="count"><b class="goldtext">${S.pot}</b><span>of ${WIN.length} candles lit</span></div>
+    ${castleSVG(S.pot)}
+    <div class="meta"><div><div class="sh">${S.shields?Array.from({length:S.shields},()=>SHIELD).join(''):'<b>0</b>'}</div><span>Shield${S.shields===1?'':'s'} in your keeping</span></div>
+    <div><b>${streak()}</b><span>Nights in a row</span></div></div>${roomsHTML()}</div>`;
+  if(now().getDay()===0&&d>=3){
+    const from=Math.max(1,d-6),tot=d-from+1;let k=0;for(let i=from;i<=d;i++)if(S.days[i]?.status==='done')k++;
+    const r=k/tot,v=r>=.85?'The table is unanimous. You are a Faithful.':r>=.6?'Most of the table trusts you. A few eyes narrow.':r>=.3?'Whispers in the corridor. The table suspects the Traitor is winning.':'The table has spoken. The Traitor runs this castle. Tomorrow you can take it back.';
+    h+=`<div class="frame"><h2 class="goldtext">The round table</h2><p class="sub">${k} of the last ${tot} nights kept</p><p class="verdict">“${v}”</p></div>`;
+  }
+  if(today?.status==='done'){
+    const m=M[today.tier];
+    h+=`<div class="frame sealed"><div class="wax">${esc((name[0]||'F').toUpperCase())}</div><h2 class="goldtext">Mission sealed</h2><p>${esc(m.title)} completed on night ${d}. ${cnd(REWARD[today.tier])} lit${today.sh?', and a shield added to your keeping':''}.</p>${ui.newRoom?`<p class="newroom">A new room has opened: the ${ui.newRoom}. The castle changes around you.</p>`:''}${today.rd>=0?`<p class="reward">Your reward: a new reading for your collection</p>${readingHTML(today.rd,'reveal')}`:''}<p class="muted"><em>Return tomorrow. The Traitor never sleeps.</em></p><button class="btn ghost small" id="undo">Undo</button></div>`;
+  }else{
+    h+=`<div class="frame"><h2 class="goldtext">Today’s mission</h2><p class="sub">How much time do you have, ${esc(name)}?</p><div class="tiers">`+
+    ['brief','standard','grand'].map(k=>{const m=M[k],o=ui.open===k;return `<div class="tier${o?' on':''}"><button class="th" data-k="${k}" aria-expanded="${o}">
+      <span class="t">${m.t}<small>min</small></span><h3>${m.title}</h3><span class="s">${m.sub}</span><span class="r">Lights ${cnd(REWARD[k])}${k==='grand'?' and earns a shield':''} · Body +${GAIN[k][0]}, Mind +${GAIN[k][1]}</span></button>
+      ${o?`<div class="detail"><ol>${m.items.map(x=>`<li>${esc(x)}</li>`).join('')}<li class="opt-mind"><label><input type="checkbox" id="mx-${k}" ${ui.mx===k?'checked':''}><span>${esc(m.mind)}<em>Optional · Mind +2</em></span></label></li></ol><div style="text-align:center"><button class="btn" data-do="${k}">Mission complete</button></div></div>`:''}</div>`}).join('')+`</div></div>`;
+  }
+  if(S.quiz&&S.quiz.d<=d&&(!S.quiz.done||S.quiz.d===d))h+=quizCard();
+  h+=`<div class="frame"><h2 class="goldtext">The thirty nights</h2><p class="sub">One candle for every night in the castle</p><div class="nights-row">`+
+    Array.from({length:TOTAL},(_,i)=>{const n=i+1,s=S.days[n]?.status||(n===d?'today':'future');return `<div class="ng ${n===d?'today':''}" title="Night ${n}">${candle(s)}<span>${n}</span></div>`}).join('')+
+    `</div><div class="legend"><span>${candle('done')} Kept</span><span>${candle('shield')} Saved by a shield</span><span>${candle('murder')} Taken by the Traitor</span></div></div>`;
+  if(FACTS[d-1])h+=`<div class="frame"><h2 class="goldtext">From the castle physician</h2><p class="sub">Tonight’s volume · ${FACTS[d-1].c}</p><div class="phys" style="margin:0"><h3>${FACTS[d-1].t}</h3><p>${FACTS[d-1].x}</p></div></div>`;
+  h+=readingRoom();
+  h+=library(d);
+  {const cm=S.mood?.[d]||0;
+  h+=`<div class="duo"><button class="bmini" id="bmopen" aria-haspopup="dialog"><span class="bl">Body &amp; mind</span>${[['Body',S.body],['Mind',S.mind]].map(([l,v])=>`<span class="bq"><span class="bn">${l} <b>${v}</b></span><span class="bt"><i style="width:${v}%"></i></span></span>`).join('')}<span class="bo">Tap to open</span></button>
+  <button class="bmini" id="mdopen" aria-haspopup="dialog"><span class="bl">How you feel</span><span class="mnow">${flame(cm,cm)}<span>${cm?MOODS[cm-1]:'Not marked today'}</span></span><span class="bo">Tap to open</span></button></div>`;}
+  h+=tools();
+  app.innerHTML=h;
+  $('#bmopen').onclick=bodySheet;
+  $('#mdopen').onclick=()=>moodSheet(d);
+  bindQuiz();
+  app.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{S.room=b.dataset.room;save();applyRoom();const y=scrollY;render();scrollTo(0,y)});
+
+  app.querySelectorAll('.th').forEach(b=>b.onclick=()=>{ui.open=ui.open===b.dataset.k?null:b.dataset.k;ui.mx=null;render()});
+  app.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>complete(b.dataset.do));
+  app.querySelectorAll('[id^=mx-]').forEach(c=>c.onchange=()=>ui.mx=c.checked?c.id.slice(3):null);
+  $('#undo')&&($('#undo').onclick=undo);
+  bindTools();
+  if(S.seenDay!==d)welcome(d);
+}
+function voice(){
+  try{const vs=speechSynthesis.getVoices();const en=vs.filter(v=>/^en/i.test(v.lang));
+    for(const n of['Fiona','Kate','Serena','Stephanie','Martha','Google UK English Female','Moira','Tessa'])
+      {const v=en.find(v=>v.name.includes(n));if(v)return v}
+    return en.find(v=>/GB/i.test(v.lang)&&/female|woman/i.test(v.name))||en.find(v=>/GB/i.test(v.lang))||en[0]||null}catch(e){return null}
+}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+function speak(text){
+  try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text),v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
+    u.rate=.9;u.pitch=1;speechSynthesis.speak(u)}catch(e){}
+}
+function welcome(d){
+  const name=S.name||'Faithful', news=S.newsDay===d?S.news:[];
+  const said=news.length?news.map(n=>n[1]):[MORNING[(d-1)%MORNING.length]];
+  const lines=news.length?news.map(([k,t])=>`<p class="${k}">${esc(t)}</p>`).join(''):`<p>${esc(said[0])}</p>`;
+  const w=document.createElement('div');w.id='welcome';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','wt');
+  w.innerHTML=`<div class="wcard sealed"><div class="envelope">
+      <p class="from">A letter for ${esc(name)}</p><p class="wn">Night ${d} of ${TOTAL}</p>
+      <button class="seal" id="wseal" aria-label="Break the seal and hear the letter"><span>LM</span></button>
+      <p class="hint">Break the seal</p></div>
+    <div class="lb"><div class="scroll"><div class="roll"></div><div class="paper"><div class="pin">
+    <p class="pfrom">A letter from ${HOST}</p>
+    <h2 id="wt" class="pgreet">Good morning, ${esc(name)}</h2><p class="pnight">Night ${d} of ${TOTAL}</p>
+    <svg class="pflour" viewBox="0 0 300 22" aria-hidden="true"><g fill="none" stroke="#7a4a1e" stroke-width="1.2"><path d="M4 11h104M192 11h104"/><path d="M108 11c10-9 22-9 28 0-6 9-18 9-28 0zM192 11c-10-9-22-9-28 0 6 9 18 9 28 0z"/></g><path d="M150 3l8 8-8 8-8-8z" fill="#8a1520"/></svg>
+    <div class="pbody">${lines}</div>
+    <p class="pstats">${cnd(S.pot)} lit · Body ${S.body} · Mind ${S.mind}</p>
+    <p class="psig"><small>Yours, in the shadows,</small>${HOST}</p>
+    <div class="pwax">LM</div></div></div><div class="roll"></div></div>
+    <button class="btn" id="wgo">Enter the great hall</button></div></div>`;
+  document.body.appendChild(w);document.body.style.overflow='hidden';
+  const card=w.querySelector('.wcard'),seal=w.querySelector('#wseal'),go=w.querySelector('#wgo');
+  try{seal.focus({preventScroll:true})}catch(e){}
+  seal.onclick=()=>{
+    speak(`Good morning, ${name}. Night ${d} of ${TOTAL}. `+said.join(' ')+` Yours, in the shadows, Lady McFanny.`);
+    seal.classList.add('broken');setTimeout(()=>{card.classList.remove('sealed');card.classList.add('opened');requestAnimationFrame(()=>requestAnimationFrame(()=>w.querySelector('.scroll').classList.add('unroll')));try{go.focus({preventScroll:true})}catch(e){}},380);
+  };
+  go.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}S.seenDay=d;save();w.classList.add('out');document.body.style.overflow='';setTimeout(()=>w.remove(),450)};
+}
+function newQuiz(d){
+  const pool=[];for(let i=Math.max(1,d-3);i<=d;i++)if(FACTS[i-1])pool.push(i-1);
+  for(let i=d-4;i>=1&&pool.length<3;i--)pool.push(i-1);
+  return{d,ids:pick(pool,Math.min(3,pool.length),rng(d*7919+31)),ans:[],started:false,rev:false,done:false,score:0};
+}
+function order(id){return pick([0,1,2],3,rng(id*131+S.quiz.d))}
+function quizCard(){
+  const Q=S.quiz,n=Q.ids.length;
+  let h=`<div class="frame quiz"><h2 class="goldtext">The physician’s examination</h2>`;
+  if(!Q.started)return h+`<p class="sub">${Q.d===dayNo()?'Four nights in a row. You have earned an audience with the castle physician.':'The castle physician is still waiting for you.'}</p><p style="text-align:center">${n} short questions on what you have learned these past nights. Each right answer lights a candle${n===3?', and a perfect score strengthens the mind':''}.</p><div style="text-align:center"><button class="btn" id="qbegin">Begin the examination</button></div></div>`;
+  if(Q.done){return h+`<p class="sub">Examination complete</p><p class="big goldtext" style="font-size:64px">${Q.score}/${n}</p><p style="text-align:center">${Q.score===n?'Flawless. The physician is impressed, and your mind grows stronger.':Q.score?'Respectable. The physician makes a note and nods.':'The physician sighs. The library awaits you.'} ${cnd(Q.score)} lit.</p></div>`}
+  const i=Q.rev?Q.ans.length-1:Q.ans.length,f=FACTS[Q.ids[i]],ord=order(Q.ids[i]);
+  h+=`<p class="sub">Question ${i+1} of ${n}</p><p class="qq">${f.q}</p><div class="opts">`;
+  h+=ord.map(o=>{let c='';if(Q.rev){if(o===0)c='right';else if(o===Q.ans[i])c='wrong'}return `<button class="opt ${c}" data-qa="${o}" ${Q.rev?'disabled':''}>${f.o[o]}</button>`}).join('')+`</div>`;
+  if(Q.rev)h+=`<div class="explain"><p class="pk">${Q.ans[i]===0?'Correct.':'Not quite.'}</p><p>${f.x}</p></div><div style="text-align:center"><button class="btn" id="qnext">${Q.ans.length<n?'Next question':'See your result'}</button></div>`;
+  return h+`</div>`;
+}
+function bindQuiz(){
+  const Q=S.quiz;if(!Q)return;const on=(id,f)=>{const b=$('#'+id);if(b)b.onclick=f};
+  on('qbegin',()=>{Q.started=true;save();render();$('.quiz')?.scrollIntoView({block:'start'})});
+  document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{if(Q.rev)return;Q.ans.push(+b.dataset.qa);Q.rev=true;save();render();$('.quiz')?.scrollIntoView({block:'start'})});
+  on('qnext',()=>{Q.rev=false;if(Q.ans.length>=Q.ids.length){Q.done=true;Q.score=Q.ans.filter(a=>a===0).length;S.pot+=Q.score;S.maxPot=Math.max(S.maxPot||0,S.pot);if(Q.score===Q.ids.length&&Q.ids.length===3)S.mind=clamp(S.mind+3);Q.d=dayNo()}save();render();$('.quiz')?.scrollIntoView({block:'start'})});
+}
+const ROOMS=[{id:'hall',n:'Great Hall',at:0},{id:'library',n:'Library',at:10},{id:'armoury',n:'Armoury',at:25},{id:'tower',n:'Tower',at:45}];
+function unlocked(){return ROOMS.filter(x=>(S.maxPot||0)>=x.at)}
+function applyRoom(){const u=unlocked();let id=S.room&&u.some(x=>x.id===S.room)?S.room:u[u.length-1].id;document.documentElement.dataset.room=id==='hall'?'':id;return id}
+function roomsHTML(){const cur=applyRoom();
+  return `<div class="rooms">`+ROOMS.map(x=>{const ok=(S.maxPot||0)>=x.at;return `<button class="room${cur===x.id?' on':''}" data-room="${x.id}" ${ok?'':'disabled'} aria-pressed="${cur===x.id}"><svg viewBox="0 0 22 26" aria-hidden="true"><path d="M2 26V10a9 9 0 0 1 18 0v16z" fill="${ok?'#d9ad55':'#4a3a34'}"/>${ok?'<circle cx="15" cy="17" r="1.6" fill="#2b0a10"/>':'<rect x="8" y="13" width="6" height="6" rx="1" fill="#1a0a0d"/><path d="M9 13v-2a2 2 0 0 1 4 0v2" stroke="#1a0a0d" fill="none" stroke-width="1.4"/>'}</svg>${x.n}<small>${ok?(cur===x.id?'You are here':'Open'):'At '+x.at+' candles'}</small></button>`}).join('')+`</div>`}
+const MOODS=['Dreadful','Low','Fair','Good','Splendid'];
+function moodStats(d){
+  const on=[],off=[];
+  for(let i=1;i<=Math.min(d,TOTAL);i++){const m=S.mood?.[i];if(!m)continue;const done=S.days[i]?.status==='done';if(done)on.push(m);else if(i<d)off.push(m)}
+  const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  return{on,off,a:on.length?avg(on):0,b:off.length?avg(off):0};
+}
+function flame(i,lit){i=Math.max(0,(i||3)-1);return `<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 ${18-i*3}c${3+i} ${6+i} ${4+i} ${10+i} ${4+i} ${13+i}a${4+i} ${4+i} 0 0 1-${8+2*i} 0c0-${3+i} 1-${7+i} ${4+i}-${13+i}z" fill="${lit?'#ffcf6e':'#7a5a3a'}"/><rect x="11" y="34" width="8" height="5" rx="1" fill="#d9ad55"/></svg>`}
+function moodCard(d){
+  const cur=S.mood?.[d]||0,st=moodStats(d);
+  let h=`<div class="mood"><h2 class="goldtext">How do you feel today?</h2><p class="sub">One tap. Only you will see it.</p><div class="mrow">`+
+  MOODS.map((t,i)=>`<button class="mb${cur===i+1?' on':''}" data-m="${i+1}" aria-pressed="${cur===i+1}"><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 ${18-i*3}c${3+i} ${6+i} ${4+i} ${10+i} ${4+i} ${13+i}a${4+i} ${4+i} 0 0 1-${8+2*i} 0c0-${3+i} 1-${7+i} ${4+i}-${13+i}z" fill="${cur===i+1?'#ffcf6e':'#7a5a3a'}"/><rect x="11" y="34" width="8" height="5" rx="1" fill="#d9ad55"/></svg><span>${t}</span></button>`).join('')+`</div>`;
+  const strip=Array.from({length:TOTAL},(_,i)=>{const m=S.mood?.[i+1];return `<i style="height:${m?m*20:6}%;${m?'':'opacity:.25'}" class="${S.days[i+1]?.status==='done'?'k':''}" title="Night ${i+1}${m?': '+MOODS[m-1]:''}"></i>`}).join('');
+  h+=`<div class="mstrip" aria-label="Mood over thirty nights">${strip}</div><p class="mleg"><span class="k"></span> night with a mission <span></span> night without</p>`;
+  if(st.on.length>=2&&st.off.length>=2){
+    const diff=st.a-st.b;
+    h+=`<p class="mres">On mission days you felt <b>${MOODS[Math.round(st.a)-1]}</b> on average; on empty days, <b>${MOODS[Math.round(st.b)-1]}</b>.${diff>=.4?' Movement seems to agree with you.':diff<=-.4?' Interesting. Keep watching.':' Too close to call yet.'}</p>`;
+  }else h+=`<p class="mres">After a few nights, this will show whether you feel better on the days you move.</p>`;
+  return h+`</div>`;
+}
+function readingHTML(i,cls){const R=READS[i];if(!R)return '';
+  return `<div class="leaf ${cls||''}"><p class="lk">${R.k} · No. ${i+1}</p>${R.fa?`<p class="fa" lang="fa" dir="rtl">${R.fa.split('\n').join('<br>')}</p>`:''}<p class="lx">${R.x.split('\n').join('<br>')}</p><p class="la">${R.a}</p><p class="ls">${R.s}</p><p class="lw">${R.w}</p></div>`}
+function readingRoom(){
+  const n=Math.min(S.reads||0,READS.length);
+  return `<div class="frame"><h2 class="goldtext">The reading room</h2><p class="sub">${n} of ${READS.length} readings collected · one for every mission kept</p><div class="shelf">`+
+  READS.slice(0,n).map((R,i)=>`<details class="vol"><summary><span class="vn">${i+1}</span><span class="vt">${R.a}</span><span class="vc">${R.k}</span></summary>${readingHTML(i,'inshelf')}</details>`).reverse().join('')+
+  (n<READS.length?`<div class="vol locked"><span class="vn">✦</span><span class="vt">${READS.length-n} still sealed · keep a mission to earn the next</span></div>`:'')+`</div></div>`;
+}
+function library(d){
+  const open=Math.min(d,TOTAL);
+  return `<div class="frame"><h2 class="goldtext">The physician’s notes</h2><p class="sub">${open} of ${TOTAL} notes unlocked · a new one every night</p><div class="shelf">`+
+  FACTS.slice(0,open).map((f,i)=>`<details class="vol"><summary><span class="vn">${i+1}</span><span class="vt">${f.t}</span><span class="vc">${f.c}</span></summary><p>${f.x}</p></details>`).reverse().join('')+
+  (open<TOTAL?`<div class="vol locked"><span class="vn">✦</span><span class="vt">${TOTAL-open} still sealed · one more tomorrow</span></div>`:'')+
+  `</div><p class="note">General information for healthy adults, not medical advice.</p></div>`;
+}
+function complete(k){const d=dayNo();if(S.days[d]?.status==='done')return;const sh=k==='grand'&&S.shields<MAXSH;const before=unlocked().length,mp0=S.maxPot||0,rm0=S.room;S.pot+=REWARD[k];S.maxPot=Math.max(S.maxPot||0,S.pot);if(unlocked().length>before){const nr=ROOMS[unlocked().length-1];S.room=nr.id;ui.newRoom=nr.n}if(sh)S.shields++;const b0=S.body,m0=S.mind;S.body=clamp(S.body+GAIN[k][0]);S.mind=clamp(S.mind+GAIN[k][1]+(ui.mx===k?2:0));ui.mx=null;const rd=(S.reads||0)<READS.length?(S.reads||0):-1;if(rd>=0)S.reads=rd+1;S.days[d]={status:'done',tier:k,sh,rd,mp0,rm0,gb:S.body-b0,gm:S.mind-m0,at:Date.now()};{const st=streak();if(st>0&&st%4===0&&!(S.quiz&&!S.quiz.done))S.quiz=newQuiz(d)}ui.open=null;save();render();$('.castle-card')?.scrollIntoView({behavior:'smooth',block:'start'})}
+function undo(){const d=dayNo(),t=S.days[d];if(!t||t.status!=='done')return;S.pot-=REWARD[t.tier];if(t.sh)S.shields--;S.body=clamp(S.body-(t.gb||0));S.mind=clamp(S.mind-(t.gm||0));if(t.rd>=0&&S.reads===t.rd+1)S.reads=t.rd;if(t.mp0!=null){S.maxPot=t.mp0;S.room=t.rm0||''}ui.newRoom=null;delete S.days[d];if(S.quiz&&S.quiz.d===d&&!S.quiz.started)S.quiz=null;save();render()}
+
+function tools(){return `<details class="tools"${ui.tools?' open':''}><summary>The castle keys</summary>
+  <p>Rehearsal tools for trying the game before it begins. Started on ${esc(S.start)}.</p>
+  <div class="row"><button class="btn ghost small" id="skip">Skip to the next day</button>${S.off?'<button class="btn ghost small" id="back">Back to the real date</button>':''}</div>
+  ${ui.confirm?'<p>Start again from night one? Every candle, shield and night will be wiped.</p><div class="row"><button class="btn small" id="yes">Yes, start again</button><button class="btn ghost small" id="no">Keep my game</button></div>':'<div class="row"><button class="btn ghost small" id="reset">Start again</button></div>'}</details>`}
+function bindTools(){
+  const t=$('details.tools');if(!t)return;t.ontoggle=()=>ui.tools=t.open;
+  const on=(id,f)=>{const b=$('#'+id);if(b)b.onclick=f};
+  on('skip',()=>{S.off=(S.off||0)+1;save();render()});
+  on('back',()=>{S.off=0;save();render()});
+  on('reset',()=>{ui.confirm=true;render()});on('no',()=>{ui.confirm=false;render()});
+  on('yes',()=>{const name=S.name;S=blank();S.name=name;ui={open:null,confirm:false,draft:name};save();render();scrollTo({top:0})});
+}
+
+function finale(){
+  let kept=0,sh=0,mu=0;for(let i=1;i<=TOTAL;i++){const s=S.days[i]?.status;if(s==='done')kept++;else if(s==='shield')sh++;else if(s==='murder')mu++}
+  const v=kept>=24?'You banished the Traitor. The castle is yours, Faithful.':kept>=15?'A close game. The Traitor drew blood, but you are still standing by the fire.':'The Traitor won this round. But every castle has a second series.';
+  const w=n=>Math.round(n/TOTAL*100)+'%';
+  $('#app').innerHTML=`<div class="frame"><h2 class="goldtext">The final fire</h2><p class="sub">Thirty nights have passed</p>
+  <p class="big goldtext">${S.pot}</p><p style="text-align:center;margin-top:0" class="muted"><em>candles burning at the end</em></p>
+  ${castleSVG(S.pot)}
+  <div class="gauges" style="margin:10px 0">${gauge('Body',S.body)}${gauge('Mind',S.mind)}</div>
+  <p class="verdict">“${v}”</p>
+  <div class="bars"><div class="bar"><span>Nights kept</span><div><i style="width:${w(kept)}"></i></div><b>${kept}</b></div>
+  <div class="bar s"><span>Shields used</span><div><i style="width:${w(sh)}"></i></div><b>${sh}</b></div>
+  <div class="bar m"><span>Murders</span><div><i style="width:${w(mu)}"></i></div><b>${mu}</b></div></div>
+  <p style="text-align:center"><em>Claim your prize from the one who sent you to the castle.</em></p></div>`+tools();
+  bindTools();
+}
+
+function start(data){
+  S=load();
+  if(data&&data.ui)ui=Object.assign(ui,data.ui);
+  render();
+  window.claude?.hot?.snapshot?.(()=>({ui:{open:ui.open,draft:ui.draft||''}}));
+  let last=ymd(now());
+  setInterval(()=>{const t=ymd(now());if(t!==last){last=t;render()}},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+  connect();
+}
+async function connect(){
+  try{
+    const c=window.claude;if(!c?.use)return;
+    const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    db=d;dbRef=db.doc('data/users/'+id+'/game');
+    const snap=await dbRef.get();
+    const r=snap.exists?snap.data():null;
+    if(r&&r.json&&(r.updated||0)>(S.updated||0)){try{S=Object.assign(blank(),JSON.parse(r.json));localStorage.setItem(KEY,r.json)}catch(e){}render()}
+    dbReady=true;
+    if(S.start&&(!r||(r.updated||0)<(S.updated||0)))push();
+  }catch(e){}
+}
+const h=window.claude?.hot;
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
